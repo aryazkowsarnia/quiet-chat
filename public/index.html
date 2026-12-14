@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A simple private chat room for you and a friend.">
+  <title>Quiet Chat — Talk with a friend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Quiet Chat home"><span class="brand-mark">q</span><span>quiet<span class="brand-light">chat</span></span></a>
+      <span class="secure-label"><span class="secure-dot"></span> PRIVATE ROOM CHAT</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">JUST YOU TWO</div>
+      <h1>A little space<br>for <span>your conversation.</span></h1>
+      <p>Create a room, share its code with your friend, and start talking.</p>
+    </section>
+
+    <section class="workspace" aria-label="Chat room">
+      <aside class="sidebar">
+        <div class="side-heading"><span class="step-number">01</span><span>GET TOGETHER</span></div>
+        <button id="createBtn" class="create-button" type="button"><span class="plus">＋</span><span><strong>Create a room</strong><small>Get a new private code</small></span><span class="arrow">↗</span></button>
+        <div class="or-divider"><span></span>OR JOIN A FRIEND<span></span></div>
+        <label class="field-label" for="roomCode">ROOM CODE</label>
+        <input id="roomCode" class="code-input" type="text" maxlength="12" placeholder="ENTER CODE" autocomplete="off" spellcheck="false" aria-label="Room code">
+        <button id="joinBtn" class="join-button" type="button">Join room <span>→</span></button>
+        <div id="notice" class="notice" role="status" aria-live="polite">Your room code will appear here when you create a room.</div>
+        <div class="room-share" id="sharePanel" hidden>
+          <div class="field-label">YOUR ROOM CODE</div>
+          <div class="share-code-row"><strong id="shareCode">------</strong><button id="copyBtn" type="button" aria-label="Copy room code">Copy</button></div>
+          <p>Send this code to your friend so they can join.</p>
+        </div>
+        <div class="sidebar-foot"><span class="lock">▣</span> No account needed · Two people per room</div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Messages">
+        <div class="chat-header">
+          <div class="chat-title"><div class="avatar">✳</div><div><strong id="chatTitle">Your conversation</strong><small id="chatSubtitle">No room selected</small></div></div>
+          <button id="leaveBtn" class="leave-button" type="button" hidden>Leave room</button>
+        </div>
+        <div id="messages" class="messages" aria-live="polite" aria-label="Chat messages">
+          <div class="empty-state" id="emptyState"><div class="empty-icon">✉</div><strong>Your chat starts here</strong><p>Create a room or enter your friend’s code.<br>Your messages will show up in this space.</p></div>
+        </div>
+        <form id="messageForm" class="composer">
+          <input id="messageInput" type="text" maxlength="1000" placeholder="Join a room to start typing…" autocomplete="off" disabled aria-label="Write a message">
+          <button id="sendBtn" type="submit" disabled aria-label="Send message">↑</button>
+        </form>
+        <div class="chat-foot"><span>Be kind. Keep it between you two.</span><span>POWERED BY QUIETCHAT</span></div>
+      </section>
+    </section>
+    <footer class="page-foot">A simple place to say what you want to say.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

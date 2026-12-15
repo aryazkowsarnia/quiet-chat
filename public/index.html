@@ -65,5 +65,12 @@
     <footer class="page-foot">A simple place to say what you want to say.</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js");
+  });
+}
+</script>
 </body>
 </html>

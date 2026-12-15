@@ -1,6 +1,6 @@
 {
-  "name": "QuietChat",
-  "short_name": "QuietChat",
+  "name": "shadow chat",
+  "short_name": "shadow",
   "description": "A private room chat for two people",
   "start_url": "/",
   "scope": "/",
